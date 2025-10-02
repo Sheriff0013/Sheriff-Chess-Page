@@ -1,0 +1,246 @@
+/* Reset et base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Style pour tout le texte */
+body {
+    font-family: 'Script MT', cursive;  /* Police de style script */
+    color: rgb(0, 191, 255);  /* Couleur du texte en bleu clair */
+    line-height: 1.6;
+    padding: 20px;
+}
+body.gris {
+    background-color: #696969;  /* Couleur de fond gris clair */
+}
+body.noir {
+    background-color: #000000;  /* Couleur de fond noir */
+}
+body.blanc {
+    background-color: #ffffff;  /* Couleur de fond blanc */
+}
+
+/* Lien au survol de nav */
+a:hover {
+    color: rgb(10, 235, 235); /* bleu clair au survol */
+    text-decoration: underline; 
+}
+a:visited {
+    color: blue;
+}
+/*Couleur de liens nav*/
+a#accueil {
+    color: blue;
+}
+a#accueil:hover {
+    color: rgb(10, 235, 235);
+    text-decoration: none;
+}
+a#accueil:visited {
+    color: blue;
+}
+a#blancs {
+    color: white;
+}
+a#blancs:hover {
+    color: rgb(10, 235, 235);
+    text-decoration: none;
+}
+a#blancs:visited {
+    color: white;
+}
+a#noirs {
+    color: black;
+}
+a#noirs:hover {
+    color: rgb(10, 235, 235);
+    text-decoration: none;
+}
+a#noirs:visited {
+    color: black;
+}
+
+h1 {
+    justify-content: center;
+    text-align: center;
+    color: blue;
+    text-decoration: underline;
+    font-weight: bold;
+}
+
+/*Style pour le header*/
+header {
+    font-family: 'New times roman';
+    justify-content: center;
+    text-align: center;
+    border: 2px solid blue;
+    border-radius: 10px;
+}
+
+
+/*Style du tableau de présentation (Blanc et Noir)*/
+table {
+    width: 100%; /* Prend toute la largeur disponible */
+    max-width: 1200px; /* Maximum 1200px de large */
+    margin: 0 auto; /* Centre le tableau */
+    border-collapse: collapse; /* Fusionne les bordures */
+}
+
+/* Style des cellules du tableau */
+td {
+    width: 50%; /* Chaque cellule prend 50% de la largeur */
+    vertical-align: top; /* Aligne le contenu en haut */
+    padding: 20px; /* Espacement interne */
+    position: relative; /* Pour le positionnement des images */
+}
+
+/* Style des sections pour utiliser flexbox */
+td section {
+    display: flex;
+    flex-direction: column;
+    min-height: 400px; /* Hauteur minimale pour toutes les sections */
+    position: relative; /* Pour le positionnement des images */
+}
+
+/* Style pour les titres h2 */
+td h2 {
+    min-height: 80px; /* Hauteur minimale, peut s'étendre si nécessaire */
+    display: flex;
+    align-items: center; /* Centre verticalement le texte */
+    margin-bottom: 10px;
+}
+/*Style pour les titres h3 blanc*/
+h3.blanc {
+    color: white;
+}
+/*Style pour les liens dans les titres h3 blanc*/
+h3.blanc a {
+    color: white;
+    text-decoration: none;
+}
+/*Style pour les liens visités dans les titres h3 blanc*/
+h3.blanc a:visited {
+    color: white;
+}
+/*Style pour les liens au survol dans les titres h3 blanc*/
+h3.blanc a:hover {
+    color: black;
+    text-decoration: underline;
+}
+
+/*Style pour les titres h3 noir*/
+h3.noir {
+    color: black;
+}
+/*Style pour les liens dans les titres h3 noir*/
+h3.noir a {
+    color: black;
+    text-decoration: none;
+}
+/*Style pour les liens visités dans les titres h3 noir*/
+h3.noir a:visited {
+    color: black;
+}
+
+/*Style pour les liens au survol dans les titres h3 noirc*/
+h3.noir a:hover {
+    color: white;
+    text-decoration: underline;
+}
+
+/* Style pour les paragraphes */
+td p {
+    min-height: 60px; /* Hauteur minimale, peut s'étendre si nécessaire */
+    display: flex;
+    align-items: center; /* Centre verticalement le texte */
+    margin-bottom: 10px;
+}
+
+/* Style pour h5 pour contrôler sa hauteur */
+td h5 {
+    min-height: 120px; /* Hauteur minimale pour h5 */
+    margin: 10px 0; /* Espacement vertical */
+    flex-grow: 1; /* Prend l'espace disponible */
+    display: flex;
+    align-items: flex-start; /* Aligne le texte en haut */
+}
+
+/* Style des images dans le tableau */
+table img {
+    max-width: 100%; /* Les images s'adaptent à la largeur de la cellule */
+    height: auto; /* Maintient les proportions */
+    display: block; /* Centre l'image */
+    margin: 20px auto; /* Centre l'image horizontalement avec espacement */
+    margin-top: auto; /* Pousse l'image vers le bas */
+    align-self: flex-end; /* Aligne l'image en bas de la section */
+    flex-shrink: 0; /* Empêche l'image de rétrécir */
+}
+/*Remarques en h5*/
+h5 {
+    color: red;
+}
+/*Style pour le footer*/
+footer {
+    text-align: center;
+}
+
+/*Style pour la barre de recherche*/
+#searchInput {
+    padding: 8px 12px;
+    border: 2px solid #333;
+    border-radius: 5px;
+    font-size: 14px;
+    width: 200px;
+    margin: 5px 0;
+}
+
+#searchInput:focus {
+    outline: none;
+    border-color: blue;
+    box-shadow: 0 0 5px rgba(0, 0, 255, 0.3);
+}
+
+button {
+    padding: 8px 15px;
+    background-color: blue;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    margin-left: 5px;
+}
+
+button:hover {
+    background-color: darkblue;
+}
+
+/* Responsive pour les petits écrans */
+@media (max-width: 768px) {
+    table {
+        width: 100%;
+    }
+    
+    td {
+        width: 100%;
+        display: block; /* Empile les cellules sur mobile */
+    }
+    
+    td section {
+        min-height: 300px; /* Hauteur réduite sur mobile */
+    }
+    
+    td h2 {
+        min-height: 60px; /* Hauteur réduite sur mobile */
+    }
+    
+    td p {
+        min-height: 40px; /* Hauteur réduite sur mobile */
+    }
+    
+    td h5 {
+        min-height: 80px; /* Hauteur réduite sur mobile */
+    }
+}
