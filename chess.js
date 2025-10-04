@@ -1,25 +1,61 @@
-// Fonction de recherche des ouvertures
+
+// Liste des ouvertures disponibles
+const openings = {
+  'italienne': 'White/e4/Italian/Italian.html',
+  'scotch': 'White/e4/Scotch/Scotch.html',
+  'française': 'Black/e4/French/French.html',
+  'scandinave': 'Black/e4/Scandinave/Scandinave.html',
+  'nimzo': 'Black/d4/Nimzo/Nimzo-Indian.html',
+  'indienne': 'Black/d4/Indienne/Indian.html',
+  'ouest-indienne': 'Black/d4/Indienne/Indian.html',
+  'nimzo-indienne': 'Black/d4/Nimzo/Nimzo-Indian.html',
+  'indienne nimzo': 'Black/d4/Nimzo/Nimzo-Indian.html',
+  'scicilienne': 'White/e4/Scicilienne/Ouverte.html',
+  'scicilienne alapin': 'White/e4/Scicilienne/Alapin.html',
+  'scicilienne ouverte': 'White/e4/Scicilienne/Ouverte.html',
+  'alapin': 'White/e4/Scicilienne/Alapin.html'
+};
+
+// Fonction de redirection
+function redirection() {
+  if (compareSearchTerm(opening, searchInput) === true) {
+    window.location.href = opening;
+  } else {
+    return false;
+    alert("Ouverture non trouvée")
+    if (confirm("Voulez-vous la rechercher sur lichess.org ?")) {
+      window.location.href = "https://www.lichess.org/openings";
+    }
+    else {
+      return false;
+    }
+  }
+}
+// Fonction de comparaison des termes de recherche
+function compareSearchTerm(opening, searchInput) {
+  if (opening.includes(searchInput)) {
+    return true;
+  } else {
+    return false;
+  }
+}
+
+// Fonction de recherche des ouvertures suggestive
+function suggestions(opening, searchInput) {
+  let suggestions = [];
+  for (let opening in openings) {
+    if (opening.includes(searchInput)) {
+      suggestions.push(opening);
+    }
+  }
+  return suggestions;
+  document.getElementById('suggestions').innerHTML = suggestions.join(', ');
+}
+
+
+// Fonction de recherche des ouvertures globale
 function searchOpenings() {
   const searchTerm = toLowerCase(document.getElementById('searchInput').value);
-
-
-
-  // Liste des ouvertures disponibles
-  const openings = {
-    'italienne': 'White/e4/Italian/Italian.html',
-    'scotch': 'White/e4/Scotch/Scotch.html',
-    'française': 'Black/e4/French/French.html',
-    'scandinave': 'Black/e4/Scandinave/Scandinave.html',
-    'nimzo': 'Black/d4/Nimzo/Nimzo-Indian.html',
-    'indienne': 'Black/d4/Indienne/Indian.html',
-    'ouest-indienne': 'Black/d4/Indienne/Indian.html',
-    'nimzo-indienne': 'Black/d4/Nimzo/Nimzo-Indian.html',
-    'indienne nimzo': 'Black/d4/Nimzo/Nimzo-Indian.html',
-    'scicilienne': 'White/e4/Scicilienne/Ouverte.html',
-    'scicilienne alapin': 'White/e4/Scicilienne/Alapin.html',
-    'scicilienne ouverte': 'White/e4/Scicilienne/Ouverte.html',
-    'alapin': 'White/e4/Scicilienne/Alapin.html';
-  };
 
   //barre de recherche en attente d'entrée
   eventListener('DOMContentLoaded', function () {
@@ -29,51 +65,6 @@ function searchOpenings() {
     });
   });
 
-  // Recherche dans les ouvertures avec auto-completion en temps réél
-  let matches = [];
-  document.addEventListener('DOMContentLoaded', function () {
-    const searchInput = document.getElementById('searchInput');
-    for (const [key, path] of Object.entries(openings)) {
-      if (key.includes(searchTerm)) {
-        window.location.href = path;
-        return;
-      }
-      // Si aucune correspondance trouvée
-      else {
-        alert('Ouverture non trouvée, redirection vers Lichess/Openings');
-        window.location.href = 'https://lichess.org/openings';
-        return;
-      }
-    }
-  });
-  if (matches.length > 0) {
-    const suggestions = matches.join(', ');
-    showSuggestions(matches);
-  }
-
-  /*
-  // Recherche dans les ouvertures sans auto-completion
-  for (const [key, path] of Object.entries(openings)) {
-    if (key.includes(searchTerm)) {
-      window.location.href = path;
-      return;
-    }
-  }
-  */
-
-}// Créer une liste déroulante avec les suggestions
-function showSuggestions(matches) {
-  const suggestionsDiv = document.getElementById('suggestions');
-  suggestionsDiv.innerHTML = '';
-
-  matches.forEach(match => {
-    const suggestion = document.createElement('div');
-    suggestion.className = 'suggestion-item';
-    suggestion.textContent = match;
-    suggestion.onclick = () => selectSuggestion(match);
-    suggestionsDiv.appendChild(suggestion);
-  });
-
-  suggestionsDiv.style.display = 'block';
+  compareSearchTerm(opening, searchInput);
+  redirection();
 }
-
